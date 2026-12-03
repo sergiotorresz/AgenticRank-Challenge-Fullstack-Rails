@@ -1,7 +1,21 @@
-<%= turbo_stream.replace "progress" do %>
-  <%= render "campaigns/progress", campaign: @campaign %>
+<%= turbo_stream.update "flash" do %>
+  <%= render "shared/flash" %>
 <% end %>
 
-<%= turbo_stream.prepend "investments" do %>
-  <%= render "campaigns/investment", investment: @investment %>
+<% if @investment.persisted? %>
+  <%= turbo_stream.replace dom_id(@campaign, :progress) do %>
+    <%= render "campaigns/progress", campaign: @campaign %>
+  <% end %>
+
+  <%= turbo_stream.prepend "recent_investments" do %>
+    <%= render "campaigns/investment", investment: @investment %>
+  <% end %>
+
+  <%= turbo_stream.replace "investment_form" do %>
+    <%= render "investments/form", campaign: @campaign, investment: Investment.new %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.replace "investment_form" do %>
+    <%= render "investments/form", campaign: @campaign, investment: @investment %>
+  <% end %>
 <% end %>

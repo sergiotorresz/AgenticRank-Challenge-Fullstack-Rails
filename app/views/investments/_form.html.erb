@@ -1,20 +1,32 @@
-<%= form_with model: [campaign, investment], data: { controller: "invest-form" } do |f| %>
-  <% if investment.errors.any? %>
-    <div class="error-messages">
-      <% investment.errors.full_messages.each do |message| %>
-        <p><%= message %></p>
+<div id="investment_form">
+  <% if campaign.open_for_investment? %>
+    <%= form_with model: [campaign, investment], data: { controller: "invest-form" } do |f| %>
+      <% if investment.errors.any? %>
+        <div class="error-messages">
+          <% investment.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
       <% end %>
-    </div>
+
+      <%= f.hidden_field :idempotency_key, value: SecureRandom.uuid %>
+
+      <% remaining_pesos = campaign.remaining_cents / 100 %>
+      <div class="field">
+        <%= f.label :amount, "Amount (MXN)" %>
+        <%= f.number_field :amount,
+              min: Investment::MIN_AMOUNT,
+              max: remaining_pesos,
+              step: 1,
+              data: { invest_form_target: "amount" } %>
+        <p class="field-hint">Maximum <%= format_money(campaign.remaining_cents) %> remaining</p>
+      </div>
+
+      <div class="actions">
+        <%= f.submit "Invest", data: { invest_form_target: "submit" } %>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="field-hint">This campaign is fully funded and no longer accepts investments.</p>
   <% end %>
-
-  <%= f.hidden_field :idempotency_key, value: SecureRandom.uuid %>
-
-  <div class="field">
-    <%= f.label :amount, "Amount (MXN)" %>
-    <%= f.number_field :amount, min: Investment::MIN_AMOUNT, step: 1, data: { invest_form_target: "amount" } %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Invest", data: { invest_form_target: "submit" } %>
-  </div>
-<% end %>
+</div>

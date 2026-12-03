@@ -58,6 +58,25 @@ main.container {
   padding-bottom: 64px;
 }
 
+.flash {
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.flash-notice {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: rgba(46, 207, 150, 0.1);
+}
+
+.flash-alert {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  background: rgba(229, 72, 77, 0.1);
+}
+
 h1 {
   margin-top: 0;
 }
@@ -203,6 +222,12 @@ a {
 .field label {
   display: block;
   margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.field-hint {
+  margin: 6px 0 0;
   color: var(--muted);
   font-size: 0.85rem;
 }

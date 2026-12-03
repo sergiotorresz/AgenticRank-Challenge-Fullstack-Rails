@@ -14,7 +14,7 @@ class CampaignsControllerTest < ActionDispatch::IntegrationTest
     get campaign_path(campaign)
 
     assert_response :success
-    assert_includes @response.body, "campaign_#{campaign.id}_progress"
+    assert_includes @response.body, "progress_campaign_#{campaign.id}"
     assert_select "form"
   end
 end

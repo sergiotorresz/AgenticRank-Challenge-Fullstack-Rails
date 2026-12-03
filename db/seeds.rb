@@ -16,7 +16,7 @@ campaigns = [
     name: "Torre Reforma 180",
     description: "A 22-story mixed-use tower in the heart of Reforma, Mexico City.",
     product: "DEUDA",
-    goal: 5_000_000,
+    goal_cents: 500_000_000,
     annual_rate_bps: 1400,
     term_months: 18,
     status: "open",
@@ -26,7 +26,7 @@ campaigns = [
     name: "Playa Norte Residences",
     description: "Beachfront condos in Playa del Carmen, sold as fractional co-ownership.",
     product: "COPROPIEDAD",
-    goal: 3_200_000,
+    goal_cents: 320_000_000,
     annual_rate_bps: 1100,
     term_months: 24,
     status: "open",
@@ -36,7 +36,7 @@ campaigns = [
     name: "Distrito Roma Lofts",
     description: "Boutique loft conversion in Roma Norte, close to fully funded.",
     product: "DEUDA",
-    goal: 1_500_000,
+    goal_cents: 150_000_000,
     annual_rate_bps: 1250,
     term_months: 12,
     status: "open",
@@ -48,24 +48,24 @@ campaigns = [
   end
 end
 
-def seed_investment!(campaign, investor, amount, seed_name)
+def seed_investment!(campaign, investor, amount_cents, seed_name)
   key = "seed-#{seed_name}"
   Investment.find_or_create_by!(idempotency_key: key) do |investment|
     investment.campaign = campaign
     investment.investor = investor
-    investment.amount = amount
+    investment.amount_cents = amount_cents
   end
 end
 
 torre, playa, roma = campaigns
 ana, luis, sofia = investors
 
-seed_investment!(torre, ana, 25_000, "torre-ana")
-seed_investment!(torre, luis, 15_000, "torre-luis")
-seed_investment!(playa, sofia, 40_000, "playa-sofia")
-seed_investment!(playa, ana, 10_000, "playa-ana")
-seed_investment!(roma, luis, 900_000, "roma-luis")
-seed_investment!(roma, sofia, 550_000, "roma-sofia")
+seed_investment!(torre, ana, 2_500_000, "torre-ana")
+seed_investment!(torre, luis, 1_500_000, "torre-luis")
+seed_investment!(playa, sofia, 4_000_000, "playa-sofia")
+seed_investment!(playa, ana, 1_000_000, "playa-ana")
+seed_investment!(roma, luis, 90_000_000, "roma-luis")
+seed_investment!(roma, sofia, 55_000_000, "roma-sofia")
 
 Campaign.find_each(&:refresh_status!)
 

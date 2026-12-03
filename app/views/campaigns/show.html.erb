@@ -8,8 +8,8 @@
 <%= render "campaigns/progress", campaign: @campaign %>
 
 <div class="return-figure">
-  <span>Projected return on a <%= format_money(Investment::MIN_AMOUNT) %> investment</span>
-  <strong><%= format_money(@campaign.projected_return(Investment::MIN_AMOUNT)) %></strong>
+  <span>Projected return on a <%= format_money(Investment::MIN_AMOUNT_CENTS) %> investment</span>
+  <strong><%= format_money(@campaign.projected_return_cents(Investment::MIN_AMOUNT_CENTS)) %></strong>
   <span>over <%= @campaign.term_months %> months</span>
 </div>
 
