@@ -1,4 +1,4 @@
-<div id="campaign_<%= campaign.id %>_progress" class="progress-block">
+<div id="<%= dom_id(campaign, :progress) %>" class="progress-block">
   <div class="progress-bar">
     <div class="progress-bar-fill" style="width: <%= campaign.progress_pct %>%"></div>
   </div>

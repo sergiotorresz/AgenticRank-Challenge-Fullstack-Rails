@@ -11,6 +11,8 @@ class InvestmentsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_equal Mime[:turbo_stream].to_s, @response.media_type
+    assert_match(/flash-notice/, @response.body)
+    assert_match(/recorded successfully/, @response.body)
   end
 
   test "creating an investment increments the count" do
@@ -20,5 +22,22 @@ class InvestmentsControllerTest < ActionDispatch::IntegrationTest
       post campaign_investments_path(campaign),
            params: { investment: { amount: 750, idempotency_key: SecureRandom.uuid } }
     end
+
+    assert_redirected_to campaign_path(campaign)
+    follow_redirect!
+    assert_match(/recorded successfully/, @response.body)
+  end
+
+  test "invalid investment responds with an alert" do
+    campaign = campaigns(:torre)
+
+    assert_no_difference "Investment.count" do
+      post campaign_investments_path(campaign),
+           params: { investment: { amount: 100, idempotency_key: SecureRandom.uuid } },
+           as: :turbo_stream
+    end
+
+    assert_response :unprocessable_entity
+    assert_match(/flash-alert/, @response.body)
   end
 end
