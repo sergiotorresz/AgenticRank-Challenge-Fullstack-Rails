@@ -36,4 +36,31 @@ class InvestmentTest < ActiveSupport::TestCase
 
     assert_not duplicate.valid?
   end
+
+  test "rejects amount above the remaining goal" do
+    campaign = campaigns(:torre)
+    too_much = (campaign.remaining_cents / 100) + 1
+
+    investment = Investment.new(
+      campaign: campaign,
+      investor: investors(:ana),
+      amount: too_much,
+      idempotency_key: SecureRandom.uuid
+    )
+
+    assert_not investment.valid?
+    assert investment.errors[:amount].any? { |msg| msg.include?("remaining goal") }
+  end
+
+  test "rejects investment when campaign is already funded" do
+    investment = Investment.new(
+      campaign: campaigns(:roma),
+      investor: investors(:luis),
+      amount: 500,
+      idempotency_key: SecureRandom.uuid
+    )
+
+    assert_not investment.valid?
+    assert_includes investment.errors[:base], "This campaign is no longer open for investment"
+  end
 end

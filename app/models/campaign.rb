@@ -16,6 +16,20 @@ class Campaign < ApplicationRecord
     investments.sum(:amount_cents)
   end
 
+  def remaining_cents
+    remaining_cents_for(Investment.new)
+  end
+
+  def remaining_cents_for(investment)
+    others = investments
+    others = others.where.not(id: investment.id) if investment.persisted?
+    [goal_cents - others.sum(:amount_cents), 0].max
+  end
+
+  def open_for_investment?
+    status == "open" && remaining_cents.positive?
+  end
+
   def progress_pct
     return 0 if goal_cents.zero?
 

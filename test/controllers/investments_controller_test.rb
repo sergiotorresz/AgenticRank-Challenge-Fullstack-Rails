@@ -63,4 +63,19 @@ class InvestmentsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_match(/flash-notice/, @response.body)
   end
+
+  test "investment above remaining goal is rejected" do
+    campaign = campaigns(:torre)
+    too_much = (campaign.remaining_cents / 100) + 1
+
+    assert_no_difference "Investment.count" do
+      post campaign_investments_path(campaign),
+           params: { investment: { amount: too_much, idempotency_key: SecureRandom.uuid } },
+           as: :turbo_stream
+    end
+
+    assert_response :unprocessable_entity
+    assert_match(/flash-alert/, @response.body)
+    assert_match(/remaining goal/, @response.body)
+  end
 end

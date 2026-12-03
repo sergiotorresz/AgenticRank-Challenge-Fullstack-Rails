@@ -12,4 +12,11 @@ class CampaignTest < ActiveSupport::TestCase
 
     assert_equal 100, campaign.progress_pct
   end
+
+  test "remaining_cents never goes below zero" do
+    campaign = campaigns(:roma)
+
+    assert_equal 0, campaign.remaining_cents
+    assert_not campaign.open_for_investment?
+  end
 end
