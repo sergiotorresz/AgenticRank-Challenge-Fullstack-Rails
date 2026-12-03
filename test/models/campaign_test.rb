@@ -1,10 +1,10 @@
 require "test_helper"
 
 class CampaignTest < ActiveSupport::TestCase
-  test "raised sums its investments" do
+  test "raised_cents sums its investments in SQL cents" do
     campaign = campaigns(:torre)
 
-    assert_equal 40_000.0, campaign.raised
+    assert_equal 4_000_000, campaign.raised_cents
   end
 
   test "progress_pct is capped at 100" do

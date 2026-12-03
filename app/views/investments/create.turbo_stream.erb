@@ -12,7 +12,7 @@
   <% end %>
 
   <%= turbo_stream.replace "investment_form" do %>
-    <%= render "investments/form", campaign: @campaign, investment: @campaign.investments.build %>
+    <%= render "investments/form", campaign: @campaign, investment: Investment.new %>
   <% end %>
 <% else %>
   <%= turbo_stream.replace "investment_form" do %>

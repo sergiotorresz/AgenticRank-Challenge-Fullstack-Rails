@@ -6,28 +6,28 @@ class Campaign < ApplicationRecord
 
   validates :name, presence: true
   validates :product, inclusion: { in: PRODUCTS }
-  validates :goal, numericality: { greater_than: 0 }
+  validates :goal_cents, numericality: { greater_than: 0, only_integer: true }
   validates :annual_rate_bps, numericality: { greater_than_or_equal_to: 0 }
   validates :term_months, numericality: { greater_than: 0 }
   validates :status, inclusion: { in: STATUSES }
   validates :closes_on, presence: true
 
-  def raised
-    investments.sum(&:amount)
+  def raised_cents
+    investments.sum(:amount_cents)
   end
 
   def progress_pct
-    return 0 if goal.zero?
+    return 0 if goal_cents.zero?
 
-    [(raised / goal * 100).round, 100].min
+    [((BigDecimal(raised_cents) * 100) / goal_cents).round, 100].min
   end
 
-  def projected_return(amount)
-    amount * (annual_rate_bps / 10_000.0) * (term_months / 12.0)
+  def projected_return_cents(amount_cents)
+    (BigDecimal(amount_cents) * annual_rate_bps / 10_000 * term_months / 12).round
   end
 
   def funded?
-    raised >= goal
+    raised_cents >= goal_cents
   end
 
   def refresh_status!

@@ -1,20 +1,21 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Client-side UX guard for the invest form: formats the amount input and
-// disables the submit button while the request is in flight, so a slow
-// double-click doesn't feel broken. This is a UX nicety only -- the
-// authoritative duplicate-submission guard lives in the database.
+// Client-side UX guard for the invest form: disables the submit button while
+// the request is in flight so a slow double-click doesn't feel broken. The
+// authoritative duplicate-submission guard is the unique idempotency_key.
 export default class extends Controller {
   static targets = ["amount", "submit"]
 
   connect() {
-    this.element.addEventListener("turbo:submit-start", this.disableSubmit.bind(this))
-    this.element.addEventListener("turbo:submit-end", this.enableSubmit.bind(this))
+    this.onSubmitStart = this.disableSubmit.bind(this)
+    this.onSubmitEnd = this.enableSubmit.bind(this)
+    this.element.addEventListener("turbo:submit-start", this.onSubmitStart)
+    this.element.addEventListener("turbo:submit-end", this.onSubmitEnd)
   }
 
   disconnect() {
-    this.element.removeEventListener("turbo:submit-start", this.disableSubmit.bind(this))
-    this.element.removeEventListener("turbo:submit-end", this.enableSubmit.bind(this))
+    this.element.removeEventListener("turbo:submit-start", this.onSubmitStart)
+    this.element.removeEventListener("turbo:submit-end", this.onSubmitEnd)
   }
 
   disableSubmit() {
