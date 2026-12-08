@@ -21,6 +21,6 @@
 <section class="recent-section">
   <h2>Recent investors</h2>
   <div id="recent_investments">
-    <%= render partial: "campaigns/investment", collection: @recent_investments, as: :investment %>
+    <%= render partial: "campaigns/investment", collection: @campaign.recent_investments, as: :investment %>
   </div>
 </section>

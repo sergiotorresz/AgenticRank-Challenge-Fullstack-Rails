@@ -6,6 +6,5 @@ class CampaignsController < ApplicationController
   def show
     @campaign = Campaign.find(params[:id])
     @investment = Investment.new
-    @recent_investments = @campaign.investments.order(created_at: :desc).limit(10)
   end
 end

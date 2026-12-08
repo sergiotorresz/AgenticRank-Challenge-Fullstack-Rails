@@ -12,4 +12,13 @@ class CampaignTest < ActiveSupport::TestCase
 
     assert_equal 100, campaign.progress_pct
   end
+
+  test "recent_investments returns the ten newest, newest first" do
+    campaign = campaigns(:torre)
+    created = 11.times.map do |i|
+      campaign.investments.create!(investor: investors(:ana), amount: 500, idempotency_key: "recent-#{i}")
+    end
+
+    assert_equal created.last(10).reverse, campaign.recent_investments.to_a
+  end
 end

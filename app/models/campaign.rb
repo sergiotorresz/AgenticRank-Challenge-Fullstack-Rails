@@ -16,6 +16,10 @@ class Campaign < ApplicationRecord
     investments.sum(&:amount)
   end
 
+  def recent_investments
+    investments.includes(:investor).order(created_at: :desc, id: :desc).limit(10)
+  end
+
   def progress_pct
     return 0 if goal.zero?
 

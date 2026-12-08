@@ -19,7 +19,11 @@ services:
     build: .
     command: bash -c "bin/rails db:prepare db:seed && bin/rails server -b 0.0.0.0"
     environment:
-      DATABASE_URL: postgres://capstack:capstack@postgres:5432/capstack_development
+      # Standard Postgres client variables: where the server is and how to log
+      # in. Database names live in config/database.yml, one per environment.
+      PGHOST: postgres
+      PGUSER: capstack
+      PGPASSWORD: capstack
       RAILS_ENV: development
     ports:
       - "3000:3000"
