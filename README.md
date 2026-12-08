@@ -35,6 +35,10 @@ Ports `3000` (Rails) and `5432` (Postgres) must be free on your machine.
 docker compose run web bin/rails test
 ```
 
+Tests use their own database, `capstack_test`, so they never touch the seeded
+data. `docker compose up` creates it; start the app once before running the
+suite.
+
 ## Money
 
 All monetary amounts are stored as **integer cents** and computed with
